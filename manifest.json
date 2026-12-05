@@ -9,9 +9,9 @@
   "theme_color": "#070b16",
   "icons": [
     {
-      "src": "./Soccer.ico",
-      "sizes": "192x192 512x512",
-      "type": "image/x-icon",
+      "src": "./Soccer.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
