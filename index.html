@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Arena Practice" />
+<link rel="manifest" href="./manifest.json" />
 <title>Arena Practice v10 - Dome Arena</title>
 <style>
   html, body { margin:0; height:100%; overflow:hidden; background:#070b16;
@@ -279,7 +280,7 @@
 </div>
 
 <script>
-/* PWA Manifest, Icon & Service Worker Setup */
+/* PWA Install Prompt & Service Worker Connected to ./manifest.json and ./sw.js */
 (function initPWA() {
   const installBtn = document.getElementById('installBtn');
   let deferredPrompt = null;
@@ -307,89 +308,9 @@
     installBtn.style.display = deferredPrompt ? 'block' : 'none';
   }
 
-  function makeAppIconDataUrl(size) {
-    const c = document.createElement('canvas');
-    c.width = size;
-    c.height = size;
-    const ctx = c.getContext('2d');
-    const grad = ctx.createLinearGradient(0, 0, size, size);
-    grad.addColorStop(0, '#0d1830');
-    grad.addColorStop(1, '#070b16');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-
-    ctx.strokeStyle = '#ff9c3a';
-    ctx.lineWidth = Math.max(4, size * 0.045);
-    ctx.beginPath();
-    ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = '#4da3ff';
-    ctx.font = `800 ${Math.round(size * 0.34)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('AP', size * 0.5, size * 0.53);
-    return c.toDataURL('image/png');
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-
-  try {
-    const icon192 = makeAppIconDataUrl(192);
-    const icon512 = makeAppIconDataUrl(512);
-
-    const appleLink = document.createElement('link');
-    appleLink.rel = 'apple-touch-icon';
-    appleLink.href = icon192;
-    document.head.appendChild(appleLink);
-
-    const manifest = {
-      name: 'Arena Practice - Dome Arena',
-      short_name: 'Arena Practice',
-      start_url: './',
-      display: 'standalone',
-      orientation: 'any',
-      background_color: '#070b16',
-      theme_color: '#070b16',
-      icons: [
-        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
-      ],
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const manifestUrl = URL.createObjectURL(manifestBlob);
-    const manifestLink = document.createElement('link');
-    manifestLink.rel = 'manifest';
-    manifestLink.href = manifestUrl;
-    document.head.appendChild(manifestLink);
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const swCode = `
-        const CACHE_NAME = 'arena-practice-v1';
-        self.addEventListener('install', event => {
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', event => {
-          event.waitUntil(self.clients.claim());
-        });
-        self.addEventListener('fetch', event => {
-          if (event.request.method !== 'GET') return;
-          event.respondWith(
-            caches.match(event.request).then(cached => {
-              return cached || fetch(event.request).then(resp => {
-                if (resp && resp.status === 200 && resp.type === 'basic') {
-                  const copy = resp.clone();
-                  caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
-                }
-                return resp;
-              }).catch(() => cached);
-            })
-          );
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
-  } catch (_) {}
 
   window.addEventListener('beforeinstallprompt', e => {
     if (isAppInstalled()) return;
