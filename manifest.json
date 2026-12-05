@@ -1,21 +1,24 @@
 {
+  "id": "/Car_Legue/",
   "name": "Arena Practice - Dome Arena",
   "short_name": "Arena Practice",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Car_Legue/",
+  "scope": "/Car_Legue/",
   "display": "standalone",
   "background_color": "#070b16",
   "theme_color": "#070b16",
   "icons": [
     {
-      "src": "https://via.placeholder.com/192/0d1830/4da3ff?text=AP",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23070b16'/%3E%3Ccircle cx='96' cy='96' r='58' fill='%23ff9c3a'/%3E%3Ctext x='96' y='114' font-family='Arial,sans-serif' font-size='56' font-weight='bold' text-anchor='middle' fill='%23070b16'%3EAP%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "https://via.placeholder.com/512/0d1830/ff9c3a?text=AP",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23070b16'/%3E%3Ccircle cx='256' cy='256' r='156' fill='%23ff9c3a'/%3E%3Ctext x='256' y='304' font-family='Arial,sans-serif' font-size='148' font-weight='bold' text-anchor='middle' fill='%23070b16'%3EAP%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
